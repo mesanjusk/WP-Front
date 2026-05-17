@@ -1,0 +1,21 @@
+name: Mirror to Wp-monorepo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout monorepo branch
+        uses: actions/checkout@v4
+        with:
+          ref: claude/create-monorepo-setup-EOX8t
+          fetch-depth: 0
+
+      - name: Push to Wp-monorepo as main
+        env:
+          PAT: ${{ secrets.MONOREPO_PAT }}
+        run: |
+          git remote add monorepo https://mesanjusk:${PAT}@github.com/mesanjusk/Wp-monorepo.git
+          git push monorepo HEAD:main --force
